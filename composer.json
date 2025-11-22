@@ -1,5 +1,5 @@
 {
-  "name": "swoft/server",
+  "name": "seagm-swoft/server",
   "type": "library",
   "version": "v2.0.11",
   "keywords": [
@@ -11,7 +11,7 @@
   "homepage": "https://github.com/swoft-cloud/swoft-server",
   "license": "Apache-2.0",
   "require": {
-    "swoft/stdlib": "~2.0.0"
+    "seagm-swoft/stdlib": "~2.0.0"
   },
   "autoload": {
     "psr-4": {
