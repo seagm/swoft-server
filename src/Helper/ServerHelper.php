@@ -27,19 +27,20 @@ class ServerHelper
     /**
      * Do shutdown process and wait it exit.
      *
-     * @param int    $pid      Process Pid
-     * @param int    $signal   SIGTERM = 15
+     * @param int $pid Process Pid
+     * @param int $signal SIGTERM = 15
      * @param string $name
-     * @param int    $waitTime Seconds
+     * @param int $waitTime Seconds
      *
      * @return bool
      */
     public static function killAndWait(
-        int $pid,
-        int $signal = 15,
+        int    $pid,
+        int    $signal = 15,
         string $name = 'process',
-        int $waitTime = 10
-    ): bool {
+        int    $waitTime = 10
+    ): bool
+    {
         // Do stop
         if (!self::sendSignal($pid, $signal)) {
             echo "Send stop signal to the $name(PID:$pid) failed!" . PHP_EOL;
@@ -52,7 +53,7 @@ class ServerHelper
             return true;
         }
 
-        $errorMsg  = '';
+        $errorMsg = '';
         $startTime = time();
         echo 'Stopping .';
 
@@ -65,6 +66,10 @@ class ServerHelper
             if (time() - $startTime > $waitTime) {
                 $errorMsg = "Stop the $name(PID:$pid) failed(timeout:{$waitTime}s)!";
                 break;
+            }
+            // 用于优化php8.2可能出现的主进程无法退出
+            if (Process::kill($pid, 0)) {
+                self::sendSignal($pid, $signal);
             }
 
             echo '.';
@@ -106,7 +111,7 @@ class ServerHelper
         }
 
         // failed, try again ...
-        $timeout   = $timeout > 0 && $timeout < 10 ? $timeout : 3;
+        $timeout = $timeout > 0 && $timeout < 10 ? $timeout : 3;
         $startTime = time();
 
         // retry stop if not stopped.
