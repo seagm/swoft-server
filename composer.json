@@ -1,7 +1,7 @@
 {
   "name": "seagm-swoft/server",
   "type": "library",
-  "version": "v2.0.12",
+  "version": "v2.1.0",
   "keywords": [
     "php",
     "swoole",
